@@ -41,7 +41,20 @@ jobs:
           cd build
           cmake "${{ github.workspace }}/src/aseprite" -G Ninja -DCMAKE_BUILD_TYPE=MinSizeRel -DLAF_BACKEND=skia -DSKIA_DIR="${{ github.workspace }}/src/skia" -DSKIA_LIBRARY_DIR="${{ github.workspace }}/src/skia/out/Release-x64" -DSKIA_LIBRARY="${{ github.workspace }}/src/skia/out/Release-x64/skia.lib"
           cmake --build . --config MinSizeRel --target aseprite
-          # copy "C:/Windows/System32/libcrypto-3-x64.dll" ./bin
+
+      - name: Bundle OpenSSL 3 DLLs
+        shell: pwsh
+        run: |
+          $dll = Get-ChildItem "C:\Program Files\OpenSSL*" -Recurse -Filter libcrypto-3-x64.dll -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $dll) {
+            choco install openssl -y --no-progress
+            $dll = Get-ChildItem "C:\Program Files\OpenSSL*" -Recurse -Filter libcrypto-3-x64.dll | Select-Object -First 1
+          }
+          if (-not $dll) { throw "libcrypto-3-x64.dll not found" }
+          $dir = $dll.DirectoryName
+          Copy-Item "$dir\libcrypto-3-x64.dll" build\bin
+          Copy-Item "$dir\libssl-3-x64.dll" build\bin -ErrorAction SilentlyContinue
+          Get-ChildItem build\bin
 
       - name: Get version
         id: get_version
@@ -57,6 +70,7 @@ jobs:
       - name: GH Release
         uses: softprops/action-gh-release@v2
         with:
+          draft: true
           name: Aseprite-Windows-x64-${{ steps.get_version.outputs.version }}
           tag_name: ${{ steps.get_version.outputs.version }}
           files: |
