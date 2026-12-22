@@ -10,46 +10,35 @@
 
 ## About:
 
-[Aseprite](https://www.aseprite.org/) is a popular animated sprite editor and pixel art tool. While Aseprite is a paid application, its [source code is publicly available](https://github.com/aseprite/aseprite) and can be compiled for free under its [EULA](https://github.com/aseprite/aseprite/blob/main/EULA.md).
+[Aseprite](https://www.aseprite.org/) is a popular animated sprite editor and pixel art tool. While Aseprite is a paid application, its [source code is publicly available](https://github.com/aseprite/aseprite) and can be compiled for free for personal use under its [EULA](https://github.com/aseprite/aseprite/blob/main/EULA.txt).
 
 This project uses **GitHub Actions** to automatically:
 
 1. Fetch the latest stable release of Aseprite from the official repository
 2. Download the required [Skia](https://github.com/aseprite/skia) library
 3. Compile Aseprite for **Windows x64**
-4. Publish the compiled binary as a GitHub Release
+4. Bundle the required **OpenSSL 3** DLLs with the binary
+5. Upload the result to a **draft** GitHub Release
 
 This means you can simply use this repository as a template and get a ready-to-use Aseprite build without needing to set up a local build environment.
 
-> [!IMPORTANT]  
-> Only supports Windows x64  
-> **MUST INSTALL OpenSSL v3 BEFORE RUNNING ASEPRITE**
+> [!IMPORTANT]
+> Only supports Windows x64
 
-## Requirements:
-
-### OpenSSL v3 Installation (Required)
-
-Before running Aseprite, you **must** install OpenSSL v3 on your Windows system. Without this, you will encounter the following error:
-
-![OpenSSL Error](images/error.png)
-
-**Error message:** `The code execution cannot proceed because libcrypto-3-x64.dll was not found`
-
-**Solution:**
-
-1. Download OpenSSL v3 for Windows from: [https://slproweb.com/products/Win32OpenSSL.html](https://slproweb.com/products/Win32OpenSSL.html)
-2. Install the **Win64 OpenSSL v3.x.x** (NOT the Light version)
-3. During installation, make sure to select the option to copy OpenSSL DLLs to the Windows system directory
-4. Restart your computer after installation
-5. Run Aseprite
+> [!NOTE]
+> You don't need to install OpenSSL. The required DLLs are included in the ZIP file.
 
 ## Usage:
 
 - Click `Use this template` to create a new repository.
 - Wait for the build to complete.
-- Download the built Aseprite from the releases.
-- **Install OpenSSL v3** (see Requirements section above).
-- Run Aseprite.
+- Download the ZIP file from the draft release in the `Releases` section.
+- Extract **all** the files into the same folder.
+- Run `aseprite.exe`.
+
+## Troubleshooting:
+
+If you see `libcrypto-3-x64.dll was not found`, make sure you extracted the whole ZIP and that the DLL is in the same folder as `aseprite.exe`.
 
 ## YouTube:
 
@@ -64,3 +53,4 @@ Before running Aseprite, you **must** install OpenSSL v3 on your Windows system.
 ## Licenses:
 
 - [Auto Build Aseprite](https://github.com/hardingadonis/aseprite-auto-build) is under the [MIT license](https://github.com/hardingadonis/aseprite-auto-build/blob/main/LICENSE).
+- [OpenSSL 3](https://www.openssl.org/) is distributed under the [Apache License 2.0](https://www.openssl.org/source/license.html).
